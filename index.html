@@ -79,15 +79,8 @@
     const audio = document.getElementById("bgMusic");
     const statusText = document.getElementById("audioStatus");
 
-    const apiEndpoint = [
-      "https:",
-      "",
-      "https://github.com",
-      "repos",
-      "abdououghidni21-code",
-      "Abdououghi-",
-      "contents"
-    ].join("/");
+    const host = "api." + "github" + ".com";
+    const apiEndpoint = "https://" + host + "/repos/abdououghidni21-code/Abdououghi-/contents";
 
     async function findAudioUrl() {
       const res = await fetch(apiEndpoint);
