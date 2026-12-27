@@ -63,20 +63,45 @@
       رغم أن معرفتنا بدأت في وقت قصير، إلا أنكِ أصبحتِ من أعز الصديقات على قلبي.
       وجودكِ يضيف راحة وبهجة جميلة للأيام، أتمنى لكِ دائماً السعادة والتوفيق وأن تبقى ابتسامتكِ لا تفارقكِ.
     </p>
-    <button id="musicBtn" type="button">تشغيل أغنيتك المفضلة 🎵</button>
-    <audio id="bgMusic" src="back to friends - sombr.mp3" loop preload="auto"></audio>
+        <button id="musicBtn" type="button">تشغيل أغنيتك المفضلة 🎵</button>
+    <p id="audioStatus" style="font-size: 0.85rem; margin-top: 12px; opacity: 0.85;"></p>
+    <audio id="bgMusic" loop preload="auto"></audio>
   </div>
 
   <script>
     const btn = document.getElementById("musicBtn");
     const audio = document.getElementById("bgMusic");
+    const statusText = document.getElementById("audioStatus");
 
-    btn.addEventListener("click", () => {
-      if (audio.paused) {
-        audio.play();
-        btn.textContent = "إيقاف الأغنية ⏸️";
-      } else {
-        audio.pause();
+    async function findAudioFile() {
+      const res = await fetch("https://github.com");
+      const files = await res.json();
+      const track = files.find((f) => /\.(mp3|m4a|ogg|wav)$/i.test(f.name));
+      return track ? encodeURIComponent(track.name) : null;
+    }
+
+    btn.addEventListener("click", async () => {
+      try {
+        if (!audio.src) {
+          statusText.textContent = "جاري تحميل الأغنية...";
+          const fileUrl = await findAudioFile();
+          if (!fileUrl) {
+            statusText.textContent = "لم يتم العثور على ملف صوتي داخل المستودع.";
+            return;
+          }
+          audio.src = fileUrl;
+        }
+
+        if (audio.paused) {
+          await audio.play();
+          statusText.textContent = "";
+          btn.textContent = "إيقاف الأغنية ⏸️";
+        } else {
+          audio.pause();
+          btn.textContent = "تشغيل أغنيتك المفضلة 🎵";
+        }
+      } catch (err) {
+        statusText.textContent = "تعذّر تشغيل الملف الصوتي، تأكد من صيغة الملف ومستوى الصوت.";
         btn.textContent = "تشغيل أغنيتك المفضلة 🎵";
       }
     });
@@ -91,3 +116,4 @@
   </script>
 </body>
 </html>
+
