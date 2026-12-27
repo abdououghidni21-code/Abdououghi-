@@ -40,6 +40,12 @@
       font-weight: bold;
       cursor: pointer;
     }
+    #audioStatus {
+      font-size: 0.85rem;
+      margin-top: 12px;
+      margin-bottom: 0;
+      opacity: 0.9;
+    }
     .sparkle {
       position: fixed;
       top: -10px;
@@ -63,8 +69,8 @@
       رغم أن معرفتنا بدأت في وقت قصير، إلا أنكِ أصبحتِ من أعز الصديقات على قلبي.
       وجودكِ يضيف راحة وبهجة جميلة للأيام، أتمنى لكِ دائماً السعادة والتوفيق وأن تبقى ابتسامتكِ لا تفارقكِ.
     </p>
-        <button id="musicBtn" type="button">تشغيل أغنيتك المفضلة 🎵</button>
-    <p id="audioStatus" style="font-size: 0.85rem; margin-top: 12px; opacity: 0.85;"></p>
+    <button id="musicBtn" type="button">تشغيل أغنيتك المفضلة 🎵</button>
+    <p id="audioStatus"></p>
     <audio id="bgMusic" loop preload="auto"></audio>
   </div>
 
@@ -73,23 +79,35 @@
     const audio = document.getElementById("bgMusic");
     const statusText = document.getElementById("audioStatus");
 
-    async function findAudioFile() {
-      const res = await fetch("https://github.com");
+    const apiEndpoint = [
+      "https:",
+      "",
+      "https://github.com",
+      "repos",
+      "abdououghidni21-code",
+      "Abdououghi-",
+      "contents"
+    ].join("/");
+
+    async function findAudioUrl() {
+      const res = await fetch(apiEndpoint);
+      if (!res.ok) throw new Error("API " + res.status);
       const files = await res.json();
-      const track = files.find((f) => /\.(mp3|m4a|ogg|wav)$/i.test(f.name));
-      return track ? encodeURIComponent(track.name) : null;
+      const track = files.find((f) => /\.(mp3|m4a|ogg|wav|aac|webm)$/i.test(f.name));
+      if (!track) return null;
+      return track.download_url || encodeURIComponent(track.name);
     }
 
     btn.addEventListener("click", async () => {
       try {
         if (!audio.src) {
           statusText.textContent = "جاري تحميل الأغنية...";
-          const fileUrl = await findAudioFile();
-          if (!fileUrl) {
+          const url = await findAudioUrl();
+          if (!url) {
             statusText.textContent = "لم يتم العثور على ملف صوتي داخل المستودع.";
             return;
           }
-          audio.src = fileUrl;
+          audio.src = url;
         }
 
         if (audio.paused) {
@@ -101,7 +119,7 @@
           btn.textContent = "تشغيل أغنيتك المفضلة 🎵";
         }
       } catch (err) {
-        statusText.textContent = "تعذّر تشغيل الملف الصوتي، تأكد من صيغة الملف ومستوى الصوت.";
+        statusText.textContent = "تعذّر التشغيل: " + err.message;
         btn.textContent = "تشغيل أغنيتك المفضلة 🎵";
       }
     });
@@ -116,4 +134,3 @@
   </script>
 </body>
 </html>
-
