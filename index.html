@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="th" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إلى الصديقة العزيزة يقين</title>
+  <title>ถึงคนพิเศษของฉัน</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -28,7 +28,7 @@
       width: 100%;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
     }
-    h1 { font-size: 1.9rem; margin-bottom: 14px; color: #ffe082; }
+    h1 { font-size: 1.8rem; margin-bottom: 14px; color: #ffe082; }
     p { font-size: 1.08rem; line-height: 1.9; margin-bottom: 24px; }
     button {
       background: #ffe082;
@@ -64,12 +64,13 @@
 </head>
 <body>
   <div class="card">
-    <h1>إلى العزيزة يقين ✨</h1>
+    <h1>สุขสันต์วันพิเศษนะที่รัก ✨</h1>
     <p>
-      رغم أن معرفتنا بدأت في وقت قصير، إلا أنكِ أصبحتِ من أعز الصديقات على قلبي.
-      وجودكِ يضيف راحة وبهجة جميلة للأيام، أتمنى لكِ دائماً السعادة والتوفيق وأن تبقى ابتسامتكِ لا تفارقكِ.
+      ขอบคุณที่เข้ามาเป็นความสุขและรอยยิ้มในทุกๆ วันของฉัน
+      ขอให้เธอมีแต่ความสุข สุขภาพแข็งแรง และสมหวังในทุกสิ่งที่ตั้งใจ
+      รักเธอเสมอนะ
     </p>
-    <button id="musicBtn" type="button">تشغيل أغنيتك المفضلة 🎵</button>
+    <button id="musicBtn" type="button">เล่นเพลงโปรดของเธอ 🎵</button>
     <p id="audioStatus"></p>
     <audio id="bgMusic" loop preload="auto"></audio>
   </div>
@@ -94,10 +95,10 @@
     btn.addEventListener("click", async () => {
       try {
         if (!audio.src) {
-          statusText.textContent = "جاري تحميل الأغنية...";
+          statusText.textContent = "กำลังโหลดเพลง...";
           const url = await findAudioUrl();
           if (!url) {
-            statusText.textContent = "لم يتم العثور على ملف صوتي داخل المستودع.";
+            statusText.textContent = "ไม่พบไฟล์เพลงในคลังนี้";
             return;
           }
           audio.src = url;
@@ -106,14 +107,14 @@
         if (audio.paused) {
           await audio.play();
           statusText.textContent = "";
-          btn.textContent = "إيقاف الأغنية ⏸️";
+          btn.textContent = "หยุดเพลงชั่วคราว ⏸️";
         } else {
           audio.pause();
-          btn.textContent = "تشغيل أغنيتك المفضلة 🎵";
+          btn.textContent = "เล่นเพลงโปรดของเธอ 🎵";
         }
       } catch (err) {
-        statusText.textContent = "تعذّر التشغيل: " + err.message;
-        btn.textContent = "تشغيل أغنيتك المفضلة 🎵";
+        statusText.textContent = "ไม่สามารถเล่นเพลงได้: " + err.message;
+        btn.textContent = "เล่นเพลงโปรดของเธอ 🎵";
       }
     });
 
